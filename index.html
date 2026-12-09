@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EFT Research Explorer – The EFT Training College</title>
+  <meta name="description" content="Browse and filter published research on Emotional Freedom Techniques (EFT) by study type, condition, EFT variant, evidence strength and year. From The EFT Training College.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4c5c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' fill='%23fff' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <p class="eyebrow">The EFT Training College</p>
+        <h1>EFT Research Explorer</h1>
+        <p class="lede">Published research on Emotional Freedom Techniques (EFT). Search, filter and open any study to read a short summary and follow the link to the original paper.</p>
+      </div>
+      <dl class="header-stats" id="header-stats" aria-label="Database overview"></dl>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters">
+      <span>Filters</span><span class="filters-badge" id="filters-badge" hidden></span>
+    </button>
+
+    <aside class="filters" id="filters" aria-label="Filters">
+      <div class="filters-head">
+        <h2>Filters</h2>
+        <button type="button" class="link-btn" id="reset-btn">Reset all</button>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="search">Search</label>
+        <input type="search" id="search" class="input" placeholder="Title, author, journal, findings…" autocomplete="off">
+      </div>
+
+      <fieldset class="filter-group">
+        <legend class="filter-label">Study type</legend>
+        <div class="check-list" id="category-list"></div>
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend class="filter-label">Evidence strength</legend>
+        <div class="check-list" id="strength-list"></div>
+        <p class="hint">Rates the study's design and size. It is our own label, not a journal rating, and not a verdict on whether EFT works.</p>
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend class="filter-label">EFT variant</legend>
+        <div class="check-list" id="variant-list"></div>
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend class="filter-label">Conditions &amp; topics</legend>
+        <input type="search" id="condition-search" class="input input-sm" placeholder="Find a condition…" aria-label="Find a condition">
+        <div id="condition-groups"></div>
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend class="filter-label">Publication year</legend>
+        <div class="year-row">
+          <label>From <select id="year-from" class="input input-sm"></select></label>
+          <span aria-hidden="true">–</span>
+          <label>To <select id="year-to" class="input input-sm"></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend class="filter-label">Access</legend>
+        <label class="check"><input type="checkbox" id="oa-only"><span>Open access only</span></label>
+      </fieldset>
+    </aside>
+
+    <section class="results" aria-label="Results">
+      <div class="toolbar">
+        <p class="count" id="count" role="status" aria-live="polite">Loading studies…</p>
+        <label class="sort">Sort by
+          <select id="sort" class="input input-sm">
+            <option value="year-desc">Year (newest first)</option>
+            <option value="year-asc">Year (oldest first)</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="n-desc">Sample size (largest first)</option>
+            <option value="n-asc">Sample size (smallest first)</option>
+            <option value="strength">Evidence strength (strongest first)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="active-filters" id="active-filters" aria-label="Active filters"></div>
+
+      <figure class="chart-card" id="chart-card">
+        <figcaption class="chart-head">
+          <span id="chart-title">Studies by publication year</span>
+          <span class="chart-hint">Click a bar to filter by year</span>
+        </figcaption>
+        <div class="chart" id="chart" role="img" aria-label="Bar chart of matching studies by publication year"></div>
+      </figure>
+
+      <div id="load-error" class="error" hidden>
+        <p><strong>The study data could not be loaded.</strong> Please reload the page. If the page was opened directly from a file, it needs to be served from a web server.</p>
+      </div>
+
+      <ol class="study-list" id="study-list"></ol>
+
+      <div class="more-row" id="more-row" hidden>
+        <button type="button" class="btn" id="more-btn">Show more studies</button>
+        <button type="button" class="link-btn" id="all-btn">Show all</button>
+      </div>
+
+      <div class="empty" id="empty" hidden>
+        <p>No studies match these filters.</p>
+        <button type="button" class="btn" id="empty-reset">Reset all filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Disclaimer:</strong> The study summaries on this page are for information only and may not capture every detail of the original research. Please follow the links to the original papers. The summaries are not medical advice.</p>
+      <p class="footer-sub">© The EFT Training College<span id="data-date"></span></p>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap error">This explorer needs JavaScript to search and filter the studies.</p></noscript>
+</body>
+</html>
